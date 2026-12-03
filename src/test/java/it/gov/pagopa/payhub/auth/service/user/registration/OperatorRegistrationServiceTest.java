@@ -28,12 +28,16 @@ class OperatorRegistrationServiceTest {
     private OrganizationService organizationServiceMock;
     @Mock
     private DebtPositionTypeOrgOperatorService debtPositionTypeOrgOperatorServiceMock;
+
     @InjectMocks
     private OperatorRegistrationService service;
 
     @AfterEach
     void verifyNotMoreInteractions() {
-        Mockito.verifyNoMoreInteractions(operatorsRepositoryMock);
+        Mockito.verifyNoMoreInteractions(
+                operatorsRepositoryMock,
+                organizationServiceMock,
+                debtPositionTypeOrgOperatorServiceMock);
     }
 
     @Test
@@ -94,13 +98,6 @@ class OperatorRegistrationServiceTest {
 
         // Then
         Assertions.assertSame(storedOperator, result);
-        verify(debtPositionTypeOrgOperatorServiceMock, times(0))
-                .relateUserToDefaultDPTypeOrg(
-                        Mockito.anyString(),
-                        Mockito.anyLong(),
-                        Mockito.anyString(),
-                        Mockito.anyString()
-                );
     }
 
     @Test
@@ -139,8 +136,6 @@ class OperatorRegistrationServiceTest {
 
         // Then
         Assertions.assertSame(storedOperator, result);
-        verify(organizationServiceMock, never())
-                .updateExternalOrganizationId(Mockito.anyLong(), Mockito.anyString(), Mockito.anyString(), Mockito.anyString());
     }
 
     @Test
@@ -183,7 +178,47 @@ class OperatorRegistrationServiceTest {
 
         // Then
         Assertions.assertSame(storedOperator, result);
-        verify(organizationServiceMock, times(1))
+    }
+
+    @Test
+    void givenErrorDuringExternalOrganizationIdUpdateWhenRegisterOperatorThenCatchIt() {
+        // Given
+        String accessToken = "ACCESS_TOKEN";
+        String organizationIpaCode = "ORGANIZATIONIPACODE";
+        String email = "EMAIL";
+        String oldExternalId = "OLD_EXT_ID";
+        String newExternalId = "NEW_EXT_ID";
+        Set<String> roles = Set.of("ROLE");
+        Operator storedOperator = new Operator();
+        Organization organization = new Organization();
+        organization.setOrganizationId(1L);
+        organization.setExternalOrganizationId(oldExternalId);
+
+        User user = new User();
+        user.setUserId("USERID");
+        user.setMappedExternalUserId("operatorExternalUserId");
+        user.setFiscalCode("fiscalCode");
+
+        when(operatorsRepositoryMock.registerOperator(user.getUserId(), organizationIpaCode, email, roles))
+                .thenReturn(storedOperator);
+        when(organizationServiceMock.getOrganizationByIpaCode(organizationIpaCode, accessToken))
+                .thenReturn(organization);
+        doNothing()
+                .when(debtPositionTypeOrgOperatorServiceMock)
+                .relateUserToDefaultDPTypeOrg(
+                        user.getMappedExternalUserId(),
+                        organization.getOrganizationId(),
+                        user.getFiscalCode(),
+                        accessToken
+                );
+        doThrow(new RuntimeException("Update failed"))
+                .when(organizationServiceMock)
                 .updateExternalOrganizationId(1L, newExternalId, organizationIpaCode, accessToken);
+
+        // When
+        Operator result = service.registerOperator(user, organizationIpaCode, roles, email, newExternalId, accessToken);
+
+        // Then
+        Assertions.assertSame(storedOperator, result);
     }
 }

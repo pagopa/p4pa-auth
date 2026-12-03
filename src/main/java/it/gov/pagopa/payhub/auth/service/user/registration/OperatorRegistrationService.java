@@ -49,7 +49,11 @@ public class OperatorRegistrationService {
 
     private void updateOrganizationExternalId(Long organizationId, String actualExternalOrganizationId, String externalOrganizationId, String organizationIpaCode, String accessToken) {
         if (externalOrganizationId != null && !externalOrganizationId.equals(actualExternalOrganizationId)) {
-            organizationService.updateExternalOrganizationId(organizationId, externalOrganizationId, organizationIpaCode, accessToken);
+            try {
+                organizationService.updateExternalOrganizationId(organizationId, externalOrganizationId, organizationIpaCode, accessToken);
+            } catch (Exception e) {
+                log.warn("Error updating external organization ID for organizationId {}: {}", organizationId, e.getMessage());
+            }
         }
     }
 
