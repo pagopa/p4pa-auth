@@ -7,14 +7,14 @@ import java.util.Objects
 
 plugins {
     java
-    id("org.springframework.boot") version "4.1.2"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
     jacoco
-    id("org.sonarqube") version "7.5.0.8588"
-    id("org.openapi.generator") version "7.27.0"
+    id("org.sonarqube") version "7.6.0.18749"
+    id("org.openapi.generator") version "7.28.0"
     id("org.ajoberstar.grgit") version "5.3.3"
     id("com.gorylenko.gradle-git-properties") version "4.0.1"
-    id("com.github.jk1.dependency-license-report") version "3.1.5"
+    id("com.github.jk1.dependency-license-report") version "3.1.6"
 }
 
 group = "it.gov.pagopa.payhub"
@@ -57,22 +57,22 @@ repositories {
     mavenCentral()
 }
 
-val springDocOpenApiVersion = "3.2.0"
+val springDocOpenApiVersion = "3.2.1"
 val openApiToolsVersion = "0.2.13"
 val javaJwtVersion = "4.6.2"
 val jwksRsaVersion = "0.24.2"
-val nimbusJoseJwtVersion = "10.10"
+val nimbusJoseJwtVersion = "10.11"
 val jjwtVersion = "0.13.0"
 val wiremockVersion = "3.13.2"
-val bouncycastleVersion = "1.86"
-val micrometerOtelBridgeVersion = "1.7.2"
-val micrometerPrometheusVersion = "1.17.2"
+val bouncycastleVersion = "1.87"
+val micrometerOtelBridgeVersion = "1.8.0"
+val micrometerPrometheusVersion = "1.18.0"
 val caffeineVersion = "3.3.1"
 val httpClientVersion = "5.6.5"
-val httpCoreVersion = "5.4.4"
+val httpCoreVersion = "5.5"
 val kafkaAppender = "0.2.0-RC2"
-val lz4JavaVersion = "1.12.1"
-val commonsLang3Version = "3.21.0"
+val lz4JavaVersion = "1.15.0"
+val commonsLang3Version = "3.22.0"
 val podamVersion = "8.0.2.RELEASE"
 
 // CVE Security dependencies
