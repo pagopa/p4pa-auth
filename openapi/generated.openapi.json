@@ -51,8 +51,7 @@
           "description" : "ID Token",
           "required" : false,
           "schema" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           }
         }, {
           "name" : "subject_issuer",
@@ -60,24 +59,21 @@
           "description" : "Issuer del subject_token",
           "required" : false,
           "schema" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           }
         }, {
           "name" : "subject_token_type",
           "in" : "query",
           "required" : false,
           "schema" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           }
         }, {
           "name" : "client_secret",
           "in" : "query",
           "required" : false,
           "schema" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           }
         }, {
           "name" : "refresh_token",
@@ -85,8 +81,7 @@
           "description" : "Refresh Token",
           "required" : false,
           "schema" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           }
         } ],
         "responses" : {
@@ -251,8 +246,7 @@
           "description" : "Access or Refresh Token",
           "required" : false,
           "schema" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           }
         } ],
         "responses" : {
@@ -688,8 +682,7 @@
           "description" : "Fiscal Code",
           "required" : false,
           "schema" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           }
         }, {
           "name" : "firstName",
@@ -697,8 +690,7 @@
           "description" : "First Name",
           "required" : false,
           "schema" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           }
         }, {
           "name" : "lastName",
@@ -706,8 +698,7 @@
           "description" : "Last Name",
           "required" : false,
           "schema" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           }
         }, {
           "name" : "mappedExternalUserIdsToExclude",
@@ -715,7 +706,6 @@
           "required" : false,
           "schema" : {
             "type" : "array",
-            "nullable" : true,
             "items" : {
               "type" : "string"
             }
@@ -1244,16 +1234,14 @@
           "in" : "query",
           "required" : false,
           "schema" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           }
         }, {
           "name" : "clientName",
           "in" : "query",
           "required" : false,
           "schema" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           }
         }, {
           "name" : "page",
@@ -1666,13 +1654,11 @@
           },
           "refresh_token" : {
             "type" : "string",
-            "description" : "RefreshToken will be invalidated if used to generate new AccessToken",
-            "nullable" : true
+            "description" : "RefreshToken will be invalidated if used to generate new AccessToken"
           },
           "refresh_expires_in" : {
             "type" : "integer",
-            "format" : "int32",
-            "nullable" : true
+            "format" : "int32"
           }
         }
       },
@@ -1687,8 +1673,7 @@
             "type" : "string"
           },
           "error_description" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           },
           "fields" : {
             "type" : "array",
@@ -1697,8 +1682,7 @@
             }
           },
           "traceId" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           }
         }
       },
@@ -1736,17 +1720,14 @@
             "type" : "string"
           },
           "resourceId" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           },
           "expireInSeconds" : {
             "type" : "integer",
-            "format" : "int64",
-            "nullable" : true
+            "format" : "int64"
           },
           "singleUsage" : {
-            "type" : "boolean",
-            "nullable" : true
+            "type" : "boolean"
           },
           "sessionData" : {
             "type" : "object",
@@ -1828,25 +1809,20 @@
             "type" : "string"
           },
           "fiscalCode" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           },
           "firstName" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           },
           "lastName" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           },
           "email" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           },
           "lastLogin" : {
             "type" : "string",
-            "format" : "date-time",
-            "nullable" : true
+            "format" : "date-time"
           }
         }
       },
@@ -1864,8 +1840,7 @@
             "type" : "string"
           },
           "fiscalCode" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           },
           "email" : {
             "type" : "string"
@@ -1901,8 +1876,7 @@
             "type" : "string"
           },
           "organizationAccess" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           },
           "organizations" : {
             "type" : "array",
@@ -1912,19 +1886,16 @@
           },
           "brokerId" : {
             "type" : "integer",
-            "format" : "int64",
-            "nullable" : true
+            "format" : "int64"
           },
           "brokerFiscalCode" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           },
           "canManageUsers" : {
             "type" : "boolean"
           },
           "systemUser" : {
-            "type" : "boolean",
-            "nullable" : true
+            "type" : "boolean"
           },
           "traceId" : {
             "type" : "string"
@@ -1955,8 +1926,7 @@
             "type" : "string"
           },
           "email" : {
-            "type" : "string",
-            "nullable" : true
+            "type" : "string"
           },
           "roles" : {
             "type" : "array",
