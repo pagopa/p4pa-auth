@@ -74,6 +74,7 @@ val kafkaAppender = "0.2.0-RC2"
 val lz4JavaVersion = "1.16.0"
 val commonsLang3Version = "3.22.0"
 val podamVersion = "8.0.2.RELEASE"
+val jackson2CoreVersion = "2.23.0"
 
 // CVE Security dependencies
 val jackson2DatabindVersion = "2.22.3"
@@ -113,6 +114,7 @@ dependencies {
     implementation("io.jsonwebtoken:jjwt-impl:$jjwtVersion")
     implementation("io.jsonwebtoken:jjwt-jackson:$jjwtVersion")
     implementation("org.bouncycastle:bcprov-jdk18on:$bouncycastleVersion")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:$jackson2CoreVersion") // remove me once com.auth0:java-jwt will remove support for jackson 2 (expected on versions >= 5.0.0)
 
     // CVE Security dependencies
     implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")
@@ -276,7 +278,7 @@ tasks.register<GenerateTask>("openApiGenerateORGANIZATION") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 }
 
 tasks.register<GenerateTask>("openApiGenerateDEBTPOSITIONS") {
@@ -314,5 +316,5 @@ tasks.register<GenerateTask>("openApiGenerateDEBTPOSITIONS") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 }
