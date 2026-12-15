@@ -35,7 +35,7 @@ public class BodyPrinterWhenErrorInterceptor implements ClientHttpRequestInterce
   @Nonnull
   public ClientHttpResponse intercept(@Nonnull HttpRequest request, @Nonnull byte[] body, @Nonnull ClientHttpRequestExecution execution) throws IOException {
     ClientHttpResponse response = execution.execute(request, body);
-    if (!response.getStatusCode().isError()) {
+    if (!response.getStatusCode().isError() || !errorBodyLogger.isInfoEnabled()) {
       return response;
     }
 
