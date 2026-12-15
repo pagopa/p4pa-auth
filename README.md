@@ -149,7 +149,7 @@ See [application.yml](src/main/resources/application.yml) for each configurable 
 | ENV                                 | DESCRIPTION                                                        | DEFAULT  |
 |-------------------------------------|--------------------------------------------------------------------|----------|
 | KAFKA_BINDER_BROKER                 | Comma separated list of brokers to which the Kafka binder connects |          |
-| KAFKA_METADATA_CLUSTER_CHECK_ENABLE | To enable connectio metadata validation request toward broker      | false    |
+| KAFKA_CONFIG_METADATA_CLUSTER_CHECK_ENABLED | To enable connectio metadata validation request toward broker      | false    |
 | KAFKA_CONFIG_SASL_MECHANISM         | SASL mechanism                                                     | PLAIN    |
 | KAFKA_CONFIG_SECURITY_PROTOCOL      | Security protocol                                                  | SASL_SSL |
 
