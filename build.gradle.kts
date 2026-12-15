@@ -72,7 +72,6 @@ val httpClientVersion = "5.6.6"
 val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
 val kafkaClientVersion = "4.4.0"
-val commonsLang3Version = "3.22.0"
 val podamVersion = "8.0.2.RELEASE"
 val jackson2CoreVersion = "2.23.1"
 
@@ -94,10 +93,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-cache")
     implementation("com.github.ben-manes.caffeine:caffeine:$caffeineVersion")
     implementation("org.springframework.boot:spring-boot-starter-security")
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion") {
-        exclude(group = "org.apache.commons", module = "commons-lang3")
-    }
-    implementation("org.apache.commons:commons-lang3:$commonsLang3Version")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion")
     implementation("org.openapitools:jackson-databind-nullable:$openApiToolsVersion")
     implementation("org.apache.httpcomponents.client5:httpclient5:$httpClientVersion")
     implementation("org.apache.httpcomponents.core5:httpcore5-h2:$httpCoreVersion")
