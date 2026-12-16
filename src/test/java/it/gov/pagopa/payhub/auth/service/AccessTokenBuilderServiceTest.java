@@ -2,10 +2,6 @@ package it.gov.pagopa.payhub.auth.service;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.interfaces.DecodedJWT;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.util.DefaultPrettyPrinter;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import io.jsonwebtoken.security.Jwks;
 import io.jsonwebtoken.security.PublicJwk;
 import it.gov.pagopa.payhub.auth.dto.IamUserInfoDTO;
@@ -14,6 +10,9 @@ import it.gov.pagopa.payhub.dto.generated.AccessToken;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import tools.jackson.core.util.DefaultPrettyPrinter;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Instant;
@@ -187,13 +186,14 @@ public class AccessTokenBuilderServiceTest {
     }
 
     @Test
-    void whenGetJwkThenReturnIt() throws JsonProcessingException {
+    void whenGetJwkThenReturnIt() {
         PublicJwk<?> jwk = accessTokenBuilderService.getJwk();
 
-        ObjectMapper om = new ObjectMapper();
-        om.setDefaultPrettyPrinter(new DefaultPrettyPrinter());
-        om.enable(SerializationFeature.INDENT_OUTPUT);
-        om.enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS);
+        ObjectMapper om = JsonMapper.builder()
+                .defaultPrettyPrinter(new DefaultPrettyPrinter())
+                .configure(SerializationFeature.INDENT_OUTPUT, true)
+                .configure(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS, true)
+                .build();
 
         Assertions.assertEquals(
                 om.writeValueAsString(om.readValue(
