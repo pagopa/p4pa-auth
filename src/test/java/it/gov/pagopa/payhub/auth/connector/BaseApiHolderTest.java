@@ -30,6 +30,11 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 
 public abstract class BaseApiHolderTest {
 
+    public enum AUTH_TYPE {
+        API_KEY,
+        BEARER
+    }
+
     protected final RestClient.Builder restClientBuilder = Mockito.spy(RestClient.builder());
     protected final MockRestServiceServer server = MockRestServiceServer.bindTo(restClientBuilder).ignoreExpectOrder(true).build();
 
@@ -79,13 +84,18 @@ public abstract class BaseApiHolderTest {
     }
 
     protected <T> void assertAuthenticationShouldBeSetInThreadSafeMode(Function<String, T> apiInvoke, Runnable apiUnloader) throws InterruptedException {
+        assertAuthenticationShouldBeSetInThreadSafeMode(apiInvoke, apiUnloader, AUTH_TYPE.BEARER, HttpHeaders.AUTHORIZATION);
+    }
+
+    @SuppressWarnings("SameParameterValue")
+    protected <T> void assertAuthenticationShouldBeSetInThreadSafeMode(Function<String, T> apiInvoke, Runnable apiUnloader, AUTH_TYPE authType, String authHeader) throws InterruptedException {
         List<String> accessTokens = IntStream.rangeClosed(0, 100)
                 .mapToObj(i -> "accessToken" + i)
                 .toList();
 
         accessTokens.forEach(accessToken -> server
                 .expect(ExpectedCount.once(), anything())
-                .andExpect(header(HttpHeaders.AUTHORIZATION, "Bearer " + accessToken))
+                .andExpect(header(authHeader, (authType == AUTH_TYPE.BEARER ? "Bearer " : "") + accessToken))
                 .andRespond(MockRestResponseCreators.withNoContent()));
 
         try (ExecutorService executorService = Executors.newFixedThreadPool(10)) {
