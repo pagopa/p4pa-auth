@@ -7,7 +7,7 @@ import java.util.Objects
 
 plugins {
     java
-    id("org.springframework.boot") version "4.2.0"
+    id("org.springframework.boot") version "4.2.1"
     id("io.spring.dependency-management") version "1.1.7"
     jacoco
     id("org.sonarqube") version "7.6.0.18749"
@@ -60,15 +60,15 @@ repositories {
 val springDocOpenApiVersion = "3.3.0"
 val openApiToolsVersion = "0.2.13"
 val javaJwtVersion = "4.6.2"
-val jwksRsaVersion = "0.24.2"
+val jwksRsaVersion = "0.24.3"
 val nimbusJoseJwtVersion = "10.11.1"
 val jjwtVersion = "0.13.0"
 val wiremockVersion = "3.13.3"
 val bouncycastleVersion = "1.87"
-val micrometerOtelBridgeVersion = "1.8.0"
-val micrometerPrometheusVersion = "1.18.0"
+val micrometerOtelBridgeVersion = "1.8.1"
+val micrometerPrometheusVersion = "1.18.1"
 val caffeineVersion = "3.3.1"
-val httpClientVersion = "5.6.6"
+val httpClientVersion = "5.7"
 val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
 val kafkaClientVersion = "4.4.0"
