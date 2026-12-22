@@ -1,6 +1,5 @@
 package it.gov.pagopa.payhub.auth.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.nimbusds.jose.shaded.gson.Gson;
 import io.micrometer.tracing.Tracer;
 import it.gov.pagopa.payhub.auth.exception.AuthExceptionHandler;
@@ -21,6 +20,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 import java.util.Optional;
@@ -43,6 +43,9 @@ class AuthzControllerNoOrganizationAccessModeTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private ObjectMapper objectMapper;
 
     @MockitoBean
     private AuthzService authzServiceMock;
@@ -297,7 +300,6 @@ class AuthzControllerNoOrganizationAccessModeTest {
 
         String jsonResponse = result.getResponse().getContentAsString();
 
-        ObjectMapper objectMapper = new ObjectMapper();
         ClientDTO actualClientDTO = objectMapper.readValue(jsonResponse, ClientDTO.class);
 
         assertEquals(expectedClientDTO.getClientId(), actualClientDTO.getClientId());
